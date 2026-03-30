@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" style="height: auto; min-height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCBEX - Detect Crop Diseases Early</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link id="heading-font-link" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link id="body-font-link" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: 'var(--color-primary-50)',
+                            100: 'var(--color-primary-100)',
+                            200: 'var(--color-primary-200)',
+                            300: 'var(--color-primary-300)',
+                            400: 'var(--color-primary-400)',
+                            500: 'var(--color-primary-500)',
+                            600: 'var(--color-primary-600)',
+                            700: 'var(--color-primary-700)',
+                            800: 'var(--color-primary-800)',
+                            900: 'var(--color-primary-900)',
+                        },
+                        secondary: {
+                            50: 'var(--color-secondary-50)',
+                            100: 'var(--color-secondary-100)',
+                            200: 'var(--color-secondary-200)',
+                            300: 'var(--color-secondary-300)',
+                            400: 'var(--color-secondary-400)',
+                            500: 'var(--color-secondary-500)',
+                            600: 'var(--color-secondary-600)',
+                            700: 'var(--color-secondary-700)',
+                            800: 'var(--color-secondary-800)',
+                            900: 'var(--color-secondary-900)',
+                        },
+                        tertiary: {
+                            50: 'var(--color-tertiary-50)',
+                            100: 'var(--color-tertiary-100)',
+                            200: 'var(--color-tertiary-200)',
+                            300: 'var(--color-tertiary-300)',
+                            400: 'var(--color-tertiary-400)',
+                            500: 'var(--color-tertiary-500)',
+                            600: 'var(--color-tertiary-600)',
+                            700: 'var(--color-tertiary-700)',
+                            800: 'var(--color-tertiary-800)',
+                            900: 'var(--color-tertiary-900)',
+                        },
+                        background: {
+                            50: 'var(--color-background-50)',
+                            100: 'var(--color-background-100)',
+                            200: 'var(--color-background-200)',
+                            300: 'var(--color-background-300)',
+                            400: 'var(--color-background-400)',
+                            500: 'var(--color-background-500)',
+                            600: 'var(--color-background-600)',
+                            700: 'var(--color-background-700)',
+                            800: 'var(--color-background-800)',
+                            900: 'var(--color-background-900)',
+                        },
+                        neutral: {
+                            50: 'var(--color-neutral-50)',
+                            100: 'var(--color-neutral-100)',
+                            200: 'var(--color-neutral-200)',
+                            300: 'var(--color-neutral-300)',
+                            400: 'var(--color-neutral-400)',
+                            500: 'var(--color-neutral-500)',
+                            600: 'var(--color-neutral-600)',
+                            700: 'var(--color-neutral-700)',
+                            800: 'var(--color-neutral-800)',
+                            900: 'var(--color-neutral-900)',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['var(--font-heading-name)', 'serif'],
+                        body: ['var(--font-body-name)', 'sans-serif'],
+                    },
+                    spacing: {
+                        base: 'var(--space-base)',
+                    },
+                    borderRadius: {
+                        small: 'var(--radius-small)',
+                        large: 'var(--radius-large)',
+                    },
+                    boxShadow: {
+                        custom: 'var(--shadow-custom)',
+                        'custom-hover': 'var(--shadow-custom-hover)',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            /* Primary: Bright Green */
+            --color-primary-50: #e6f8ef;
+            --color-primary-100: #ccefdc;
+            --color-primary-200: #99dfb9;
+            --color-primary-300: #66cf96;
+            --color-primary-400: #33bf73;
+            --color-primary-500: #00b85c;
+            --color-primary-600: #00934a;
+            --color-primary-700: #006e37;
+            --color-primary-800: #004a25;
+            --color-primary-900: #002512;
+
+            /* Secondary: Dark Green */
+            --color-secondary-50: #e8ecea;
+            --color-secondary-100: #d1d9d5;
+            --color-secondary-200: #a3b3ab;
+            --color-secondary-300: #758d81;
+            --color-secondary-400: #476757;
+            --color-secondary-500: #1a4331;
+            --color-secondary-600: #153627;
+            --color-secondary-700: #10281d;
+            --color-secondary-800: #0a1b14;
+            --color-secondary-900: #050d0a;
+
+            /* Tertiary: Accent */
+            --color-tertiary-50: #f0fdf4;
+            --color-tertiary-100: #dcfce7;
+            --color-tertiary-200: #bbf7d0;
+            --color-tertiary-300: #86efac;
+            --color-tertiary-400: #4ade80;
+            --color-tertiary-500: #22c55e;
+            --color-tertiary-600: #16a34a;
+            --color-tertiary-700: #15803d;
+            --color-tertiary-800: #166534;
+            --color-tertiary-900: #14532d;
+
+            /* Background: White/Off-white */
+            --color-background-50: #ffffff;
+            --color-background-100: #fafafa;
+            --color-background-200: #f5f5f5;
+            --color-background-300: #e5e5e5;
+            --color-background-400: #d4d4d4;
+            --color-background-500: #a3a3a3;
+            --color-background-600: #737373;
+            --color-background-700: #525252;
+            --color-background-800: #404040;
+            --color-background-900: #262626;
+
+            /* Neutral: Grays */
+            --color-neutral-50: #f8fafc;
+            --color-neutral-100: #f1f5f9;
+            --color-neutral-200: #e2e8f0;
+            --color-neutral-300: #cbd5e1;
+            --color-neutral-400: #94a3b8;
+            --color-neutral-500: #64748b;
+            --color-neutral-600: #475569;
+            --color-neutral-700: #334155;
+            --color-neutral-800: #1e293b;
+            --color-neutral-900: #0f172a;
+
+            /* Typography */
+            --font-heading-name: 'Playfair Display';
+            --font-body-name: 'Inter';
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --letter-spacing-heading: -0.02em;
+            --letter-spacing-body: 0px;
+
+            /* Spacing */
+            --space-base: 1rem;
+
+            /* Borders */
+            --radius-small: 9999px; /* Fully rounded for buttons/icons */
+            --radius-large: 24px;
+            --border-width: 1px;
+
+            /* Shadows */
+            --shadow-color: 0 0 0;
+            --shadow-offset-x: 0px;
+            --shadow-offset-y: 4px;
+            --shadow-blur: 20px;
+            --shadow-spread: -4px;
+            --shadow-opacity: 0.1;
+            --shadow-custom: 0px 10px 30px -5px rgba(0, 184, 92, 0.15);
+            --shadow-custom-hover: 0px 15px 35px -5px rgba(0, 184, 92, 0.25);
+        }
+    </style>
+</head>
+<body class="font-body bg-background-50 text-neutral-900" style="height: auto; min-height: 100%;">
+
+    <!-- Header -->
+    <header class="w-full border-b border-neutral-200 bg-background-50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary-500 rounded-small flex items-center justify-center text-background-50">
+                    <i data-lucide="leaf" class="w-5 h-5"></i>
+                </div>
+                <span class="font-body font-bold text-xl tracking-wide text-primary-500">MERCBEX</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#" class="text-neutral-600 hover:text-primary-500 font-medium transition-colors">Shop</a>
+                <a href="#" class="text-neutral-600 hover:text-primary-500 font-medium transition-colors">AI Scanner</a>
+                <a href="#" class="text-neutral-600 hover:text-primary-500 font-medium transition-colors">Diagnoses</a>
+                <a href="#" class="text-neutral-600 hover:text-primary-500 font-medium transition-colors">About</a>
+                <a href="#" class="text-neutral-600 hover:text-primary-500 font-medium transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="hidden md:flex items-center gap-4">
+                <!-- Language Selector -->
+                <button class="flex items-center gap-2 px-3 py-1.5 border border-neutral-200 rounded-small text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>EN</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-400"></i>
+                </button>
+
+                <!-- User Profile -->
+                <button class="w-9 h-9 rounded-small bg-primary-50 text-primary-600 flex items-center justify-center hover:bg-primary-100 transition-colors">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                </button>
+
+                <!-- CTA Button -->
+                <button class="bg-primary-500 hover:bg-primary-600 text-background-50 px-6 py-2.5 rounded-small font-medium flex items-center gap-2 transition-colors shadow-custom">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    Shop Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-neutral-600">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col items-center w-full overflow-hidden pt-16 pb-24">
+        
+        <!-- Hero Text Section -->
+        <section class="max-w-4xl mx-auto px-4 text-center mb-12 z-10 relative">
+            <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-secondary-500 leading-tight mb-6">
+                Detect crop diseases early.<br>Grow healthier harvests.
+            </h1>
+            <p class="text-lg md:text-xl text-neutral-500 mb-8 max-w-2xl mx-auto">
+                AI - powered diagnosis with expert-backed treatment recommendations.
+            </p>
+            
+            <div class="flex flex-col items-center gap-4">
+                <button class="bg-primary-500 hover:bg-primary-600 text-background-50 px-8 py-3.5 rounded-small font-medium flex items-center gap-2 transition-all shadow-custom hover:shadow-custom-hover text-lg">
+                    <i data-lucide="scan-line" class="w-5 h-5"></i>
+                    Scan your crop
+                </button>
+                <p class="text-sm text-neutral-500">
+                    Use our <a href="#" class="text-primary-500 hover:underline">mobile app</a> to scan your crop and get instant diagnosis
+                </p>
+            </div>
+        </section>
+
+        <!-- Hero Visual Section (Arch) -->
+        <section class="w-full max-w-5xl mx-auto px-4 relative mt-8" style="max-height: 800px;">
+            <!-- The Arch Container -->
+            <div class="relative w-full aspect-[2/1] mx-auto">
+                
+                <!-- Outer Green Arch Line -->
+                <div class="absolute inset-0 border-t-2 border-l-2 border-r-2 border-primary-500 rounded-t-full opacity-60"></div>
+
+                <!-- Inner Image Container -->
+                <div class="absolute inset-y-0 inset-x-4 md:inset-x-8 top-4 md:top-8 rounded-t-full overflow-hidden shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a3023?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+                        alt="Farmers inspecting crops in a field" 
+                        class="w-full h-full object-cover object-center"
+                    >
+                    <!-- Dark gradient overlay at bottom -->
+                    <div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-secondary-900/90 to-transparent"></div>
+                </div>
+
+                <!-- Floating Elements Wrapper -->
+                <div class="absolute inset-0 pointer-events-none">
+                    
+                    <!-- Curved Text Approximation -->
+                    <span class="absolute top-[12%] left-[18%] md:left-[22%] -rotate-[22deg] font-heading text-3xl md:text-5xl font-bold text-primary-500 tracking-wide drop-shadow-sm">
+                        Spot the
+                    </span>
+                    <span class="absolute top-[12%] right-[18%] md:right-[22%] rotate-[22deg] font-heading text-3xl md:text-5xl font-bold text-primary-500 tracking-wide drop-shadow-sm">
+                        Problem
+                    </span>
+
+                    <!-- Floating Icons -->
+                    <!-- Bottom Left: Magnifying Glass -->
+                    <div class="absolute bottom-[15%] left-[-2%] md:left-[2%] w-14 h-14 md:w-16 md:h-16 bg-background-50 rounded-small shadow-custom flex items-center justify-center border-4 border-primary-100/50 pointer-events-auto hover:scale-110 transition-transform cursor-pointer">
+                        <i data-lucide="search" class="w-6 h-6 md:w-8 md:h-8 text-primary-500"></i>
+                    </div>
+
+                    <!-- Mid Left: Scan Corners -->
+                    <div class="absolute top-[45%] left-[4%] md:left-[8%] w-10 h-10 md:w-12 md:h-12 bg-background-50 rounded-small shadow-custom flex items-center justify-center pointer-events-auto hover:scale-110 transition-transform cursor-pointer">
+                        <i data-lucide="focus" class="w-5 h-5 md:w-6 md:h-6 text-secondary-500"></i>
+                    </div>
+
+                    <!-- Top Center: Truck -->
+                    <div class="absolute top-[-4%] left-1/2 -translate-x-1/2 w-12 h-12 md:w-14 md:h-14 bg-background-50 rounded-small shadow-custom flex items-center justify-center pointer-events-auto hover:scale-110 transition-transform cursor-pointer">
+                        <i data-lucide="truck" class="w-6 h-6 md:w-7 md:h-7 text-secondary-500"></i>
+                    </div>
+
+                    <!-- Mid Right: Leaf -->
+                    <div class="absolute top-[45%] right-[4%] md:right-[8%] w-10 h-10 md:w-12 md:h-12 bg-background-50 rounded-small shadow-custom flex items-center justify-center pointer-events-auto hover:scale-110 transition-transform cursor-pointer">
+                        <i data-lucide="leaf" class="w-5 h-5 md:w-6 md:h-6 text-secondary-500"></i>
+                    </div>
+
+                    <!-- Bottom Right: Sparkles -->
+                    <div class="absolute bottom-[15%] right-[-2%] md:right-[2%] w-12 h-12 md:w-14 md:h-14 bg-background-50 rounded-small shadow-custom flex items-center justify-center pointer-events-auto hover:scale-110 transition-transform cursor-pointer">
+                        <i data-lucide="sparkles" class="w-6 h-6 md:w-7 md:h-7 text-secondary-500"></i>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
